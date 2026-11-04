@@ -50,7 +50,7 @@ entries.forEach(entry => {
 });
 }, { threshold: 0.4 });
 
-document.querySelectorAll('#hero, #about, #gamer-tags, #socials').forEach(sec => observer.observe(sec));
+document.querySelectorAll('#hero, #career, #socials, #about, #gamer-tags, .career').forEach(sec => observer.observe(sec));
 
 // Copy handle to clipboard for gamer tags
 document.querySelectorAll('#gamer-tags .social-list a').forEach(link => {
