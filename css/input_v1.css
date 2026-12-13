@@ -1,0 +1,233 @@
+:root {
+  --bg-dark: #0e0f12;
+  --bg-raised-dark: #15171c;
+  --text-dark: #ccc; /* #edeff0; */
+  --text-dim-dark: #8b909c;
+  --line-dark: #24262d;
+
+  --bg-light: #f8f9fa;
+  --bg-raised-light: #e9ecef;
+  --text-light: #121316;
+  --text-dim-light: #5a606e;
+  --line-light: #e2e4e8;
+
+  --bg: var(--bg-dark);
+  --bg-raised: var(--bg-raised-dark);
+  --text: var(--text-dark);
+  --text-dim: var(--text-dim-dark);
+  --accent: #7b6cd9;
+  --line: var(--line-dark);
+  --display-font: 'Archivo', 'Arial Narrow', sans-serif;
+  --body-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono-font: 'SF Mono', 'Consolas', monospace;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: local('Archivo Black');
+}
+
+* { box-sizing: border-box; }
+
+a.body-link {
+  text-decoration: none;
+  color: var(--text);
+}
+
+a.body-link:hover { color: var(--accent); }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  overflow-x: hidden;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+body.theme-light {
+  --bg: var(--bg-light);
+  --bg-raised: var(--bg-raised-light);
+  --text: var(--text-light);
+  --text-dim: var(--text-dim-light);
+  --line: var(--line-light);
+}
+
+body.theme-dark {
+  --bg: var(--bg-dark);
+  --bg-raised: var(--bg-raised-dark);
+  --text: var(--text-dark);
+  --text-dim: var(--text-dim-dark);
+  --line: var(--line-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } */
+}
+
+section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  padding: 8vh 8vw;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  transition: color 0.6s ease, border-color 0.6s ease;
+}
+
+.block {
+  max-width: none;
+  width: 100%;
+}
+
+.headline {
+  font-family: var(--display-font);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  font-size: clamp(4rem, 15vw, 11rem);
+  margin: 0 0 2.5rem 0;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  transition: color 0.6s ease;
+  text-transform: uppercase;
+}
+
+.headline .char {
+  display: inline-block;
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.headline .char.space {
+  width: 0.3em;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+  }
+}
+
+.body-copy {
+  max-width: none;
+  width: 100%;
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  line-height: 1.75;
+  color: var(--text-dim);
+  opacity: 0;
+  transform: translateY(16px);
+  font-weight: 350;
+}
+
+.body-copy.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.body-copy p + p {
+  margin-top: 1.1em;
+}
+
+.marker {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+  font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+/* Socials section specific */
+.social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.social-list.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.social-list li {
+  border-top: 1px solid var(--line);
+  transition: border-color 0.6s ease;
+}
+
+.social-list li:last-child {
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.6s ease;
+}
+
+.social-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  color: var(--text);
+  text-decoration: none;
+  /* font-size: 1.15rem; */
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 350;
+  transition: color 0.25s ease, padding-left 0.25s ease, color 0.6s ease;
+}
+
+.social-list a .label {
+  color: var(--text-dim);
+  transition: color 0.6s ease;
+}
+
+.social-list a span.handle {
+  color: var(--text-dim);
+  /* font-size: 0.95rem; */
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-family: 'SF Mono', 'Consolas', monospace;
+  transition: color 0.6s ease;
+}
+
+.social-list a:hover {
+  color: var(--accent);
+  padding-left: 0.5rem;
+}
+
+.social-list a:hover .label,
+.social-list a:hover span.handle {
+  color: var(--accent);
+}
+
+#gamer-tags .social-list .handle-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#gamer-tags .social-list a span.text-to-copy {
+  display: none;
+}
+
+#gamer-tags .social-list a:hover .copy-icon {
+  opacity: 1 !important;
+  color: var(--accent);
+}
+
+.section-number {
+  position: absolute;
+  top: 8vh;
+  right: 8vw;
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  transition: color 0.6s ease;
+}
