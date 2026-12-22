@@ -267,6 +267,14 @@ a.body-link:hover { color: var(--accent); }
   pointer-events: none;
 }
 
+@media (max-width: 600px) {
+  .social-list li a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
+
 /* @media (prefers-reduced-motion: reduce) {
   body,
   .headline-link,
